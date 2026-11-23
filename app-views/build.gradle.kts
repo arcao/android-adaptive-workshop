@@ -34,4 +34,7 @@ dependencies {
     implementation(libs.androidx.navigation.fragment)
     implementation(libs.androidx.navigation.ui)
     implementation(libs.material)
+    // Krok 04: WindowSizeClass + WindowMetricsCalculator
+    implementation(libs.androidx.window)
+    implementation(libs.androidx.window.core)
 }

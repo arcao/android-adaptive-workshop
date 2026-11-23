@@ -1,0 +1,5 @@
+<resources>
+    <!-- Krok 04: expanded šířka -->
+    <dimen name="hero_height">400dp</dimen>
+    <dimen name="content_padding">48dp</dimen>
+</resources>

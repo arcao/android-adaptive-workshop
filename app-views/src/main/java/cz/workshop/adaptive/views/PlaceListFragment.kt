@@ -6,7 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.window.core.layout.WindowSizeClass
 import cz.workshop.adaptive.views.data.Place
 import cz.workshop.adaptive.views.data.PlaceRepository
 import cz.workshop.adaptive.views.databinding.FragmentPlaceListBinding
@@ -16,6 +18,15 @@ class PlaceListFragment : Fragment(R.layout.fragment_place_list) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentPlaceListBinding.bind(view)
+
+        // Krok 04: počet sloupců podle window size class.
+        val sizeClass = requireActivity().computeWindowSizeClass()
+        val columns = when {
+            sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) -> 3
+            sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) -> 2
+            else -> 1
+        }
+        binding.list.layoutManager = GridLayoutManager(requireContext(), columns)
         binding.list.adapter = PlaceAdapter(PlaceRepository.places) { place ->
             findNavController().navigate(
                 R.id.action_places_to_detail,

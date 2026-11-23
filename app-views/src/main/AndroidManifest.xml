@@ -8,16 +8,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Workshop">
 
-        <!--
-            ANTIPATTERN (krok 00): zamčená orientace.
-            Od Androidu 16 (targetSdk 36) systém na displejích se sw >= 600dp
-            screenOrientation i resizeableActivity="false" ignoruje.
-        -->
         <activity
             android:name=".MainActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            tools:ignore="DiscouragedApi,LockedOrientationActivity">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
