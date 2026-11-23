@@ -37,4 +37,6 @@ dependencies {
     // Krok 04: WindowSizeClass + WindowMetricsCalculator
     implementation(libs.androidx.window)
     implementation(libs.androidx.window.core)
+    // Krok 05: AbstractListDetailFragment (navigation-fragment) staví na SlidingPaneLayout
+    implementation(libs.androidx.slidingpanelayout)
 }

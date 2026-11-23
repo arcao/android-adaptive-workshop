@@ -4,22 +4,11 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/places">
 
+    <!-- Krok 05: list i detail jsou v jedné destinaci, detail má vlastní NavHost (detail_graph). -->
     <fragment
         android:id="@+id/places"
-        android:name="cz.workshop.adaptive.views.PlaceListFragment"
-        android:label="@string/tab_places">
-        <action
-            android:id="@+id/action_places_to_detail"
-            app:destination="@id/placeDetail" />
-    </fragment>
-
-    <fragment
-        android:id="@+id/placeDetail"
-        android:name="cz.workshop.adaptive.views.PlaceDetailFragment"
-        android:label="{placeName}">
-        <argument android:name="placeId" app:argType="integer" />
-        <argument android:name="placeName" app:argType="string" />
-    </fragment>
+        android:name="cz.workshop.adaptive.views.PlacesListDetailFragment"
+        android:label="@string/tab_places" />
 
     <fragment
         android:id="@+id/favorites"
