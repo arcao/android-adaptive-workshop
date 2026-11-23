@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    // Krok 08: Compose uvnitř fragmentů
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -20,6 +22,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        compose = true
     }
 }
 
@@ -43,4 +46,12 @@ dependencies {
     implementation(libs.androidx.transition)
     // Krok 07: Activity Embedding (pravidla se načtou přes androidx.startup)
     implementation(libs.androidx.startup)
+    // Krok 08: Compose ve fragmentu (Navigation 2 zůstává, jedna destinace = ComposeView)
+    implementation(libs.androidx.fragment.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material3.adaptive)
+    implementation(libs.androidx.compose.material3.adaptive.layout)
+    implementation(libs.androidx.compose.material3.adaptive.navigation)
 }

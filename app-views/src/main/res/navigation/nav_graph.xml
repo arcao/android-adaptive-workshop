@@ -12,7 +12,7 @@
 
     <fragment
         android:id="@+id/favorites"
-        android:name="cz.workshop.adaptive.views.PlaceholderFragment"
+        android:name="cz.workshop.adaptive.views.FavoritesFragment"
         android:label="@string/tab_favorites" />
 
     <fragment
