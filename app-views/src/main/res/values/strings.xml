@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Adaptivní Views</string>
+    <string name="tab_places">Místa</string>
+    <string name="tab_favorites">Oblíbené</string>
+    <string name="tab_profile">Profil</string>
+    <string name="placeholder">Obsah záložky</string>
+    <string name="select_place">Vyberte místo ze seznamu</string>
+</resources>

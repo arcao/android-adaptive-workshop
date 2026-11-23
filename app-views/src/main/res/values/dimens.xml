@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="hero_height">240dp</dimen>
+    <dimen name="content_padding">24dp</dimen>
+</resources>

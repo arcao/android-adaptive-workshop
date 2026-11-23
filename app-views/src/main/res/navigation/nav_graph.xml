@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/places">
+
+    <fragment
+        android:id="@+id/places"
+        android:name="cz.workshop.adaptive.views.PlaceListFragment"
+        android:label="@string/tab_places">
+        <action
+            android:id="@+id/action_places_to_detail"
+            app:destination="@id/placeDetail" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/placeDetail"
+        android:name="cz.workshop.adaptive.views.PlaceDetailFragment"
+        android:label="{placeName}">
+        <argument android:name="placeId" app:argType="integer" />
+        <argument android:name="placeName" app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/favorites"
+        android:name="cz.workshop.adaptive.views.PlaceholderFragment"
+        android:label="@string/tab_favorites" />
+
+    <fragment
+        android:id="@+id/profile"
+        android:name="cz.workshop.adaptive.views.PlaceholderFragment"
+        android:label="@string/tab_profile" />
+</navigation>
