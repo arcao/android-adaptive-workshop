@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.views
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -23,6 +24,17 @@ class MainActivity : AppCompatActivity() {
         val appBarConfiguration = AppBarConfiguration(setOf(R.id.places, R.id.favorites, R.id.profile))
 
         binding.toolbar.setupWithNavController(navController, appBarConfiguration)
+
+        // Krok 07: Nastavení jsou samostatné Activity, na velkém okně vedle sebe (Activity Embedding).
+        binding.toolbar.inflateMenu(R.menu.main_toolbar)
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.settings) {
+                startActivity(Intent(this, SettingsActivity::class.java))
+                true
+            } else {
+                false
+            }
+        }
         // nav_view je BottomNavigationView (layout/) nebo NavigationRailView (layout-w600dp/),
         // obojí je NavigationBarView.
         findViewById<NavigationBarView>(R.id.nav_view).setupWithNavController(navController)

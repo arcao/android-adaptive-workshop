@@ -41,4 +41,6 @@ dependencies {
     implementation(libs.androidx.slidingpanelayout)
     // Krok 06: animace změny layoutu
     implementation(libs.androidx.transition)
+    // Krok 07: Activity Embedding (pravidla se načtou přes androidx.startup)
+    implementation(libs.androidx.startup)
 }
