@@ -2,24 +2,26 @@ package cz.workshop.adaptive.compose.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.window.core.layout.WindowSizeClass
 import cz.workshop.adaptive.compose.R
 import cz.workshop.adaptive.compose.data.PlaceRepository
 
@@ -30,30 +32,40 @@ enum class Destination(val label: Int, val icon: ImageVector) {
 }
 
 /**
- * Krok 00: aplikace navržená jen pro telefon.
- * - NavigationBar dole i na tabletu (na šířce >= 600dp patří spíš NavigationRail)
- * - list -> detail jako dvě samostatné obrazovky, na tabletu je detail roztažený přes celou šířku
- * - stav v `remember`, takže se při změně konfigurace (otočení, rozložení) ztratí
+ * Krok 01: NavigationSuiteScaffold sám vybere podle window size class
+ * NavigationBar (compact), NavigationRail (medium / expanded) nebo NavigationDrawer.
+ *
+ * - `currentWindowAdaptiveInfoV2()` vrací WindowSizeClass + postury (fold) aktuálního okna,
+ *   ne celého displeje. Nikdy nerozhodujte podle typu zařízení ("isTablet")!
+ * - stav je v `rememberSaveable`, takže přežije otočení i rozložení foldable.
  */
 @Composable
 fun PlacesApp() {
-    var current by remember { mutableStateOf(Destination.PLACES) }
+    var current by rememberSaveable { mutableStateOf(Destination.PLACES) }
 
-    Scaffold(
-        bottomBar = {
-            NavigationBar {
-                Destination.entries.forEach { destination ->
-                    NavigationBarItem(
-                        selected = destination == current,
-                        onClick = { current = destination },
-                        icon = { Icon(destination.icon, contentDescription = null) },
-                        label = { Text(stringResource(destination.label)) },
-                    )
-                }
+    val adaptiveInfo = currentWindowAdaptiveInfoV2()
+    // Výchozí chování: compact -> bar, jinak rail. Ukázka, jak si výběr přizpůsobit:
+    // na expanded šířce (>= 840dp) nechceme drawer, ale pořád rail.
+    val layoutType = if (adaptiveInfo.windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)) {
+        NavigationSuiteType.NavigationRail
+    } else {
+        NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo)
+    }
+
+    NavigationSuiteScaffold(
+        layoutType = layoutType,
+        navigationSuiteItems = {
+            Destination.entries.forEach { destination ->
+                item(
+                    selected = destination == current,
+                    onClick = { current = destination },
+                    icon = { Icon(destination.icon, contentDescription = null) },
+                    label = { Text(stringResource(destination.label)) },
+                )
             }
         },
-    ) { padding ->
-        Box(Modifier.padding(padding)) {
+    ) {
+        Box(Modifier.statusBarsPadding()) {
             when (current) {
                 Destination.PLACES -> PlacesScreen()
                 else -> Placeholder(stringResource(R.string.placeholder, stringResource(current.label)))
@@ -64,7 +76,7 @@ fun PlacesApp() {
 
 @Composable
 fun PlacesScreen() {
-    var selectedId by remember { mutableStateOf<Int?>(null) }
+    var selectedId by rememberSaveable { mutableStateOf<Int?>(null) }
     val selected = selectedId?.let(PlaceRepository::byId)
 
     if (selected == null) {
