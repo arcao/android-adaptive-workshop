@@ -39,4 +39,6 @@ dependencies {
     implementation(libs.androidx.window.core)
     // Krok 05: AbstractListDetailFragment (navigation-fragment) staví na SlidingPaneLayout
     implementation(libs.androidx.slidingpanelayout)
+    // Krok 06: animace změny layoutu
+    implementation(libs.androidx.transition)
 }

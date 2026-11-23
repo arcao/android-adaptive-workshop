@@ -15,6 +15,7 @@ constraintlayout = "2.2.2"
 recyclerview = "1.4.0"
 slidingpanelayout = "1.2.0"
 startup = "1.2.0"
+transition = "1.7.2"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -44,6 +45,7 @@ androidx-fragment-compose = { module = "androidx.fragment:fragment-compose", ver
 androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }
 androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
 androidx-slidingpanelayout = { module = "androidx.slidingpanelayout:slidingpanelayout", version.ref = "slidingpanelayout" }
+androidx-transition = { module = "androidx.transition:transition-ktx", version.ref = "transition" }
 androidx-startup = { module = "androidx.startup:startup-runtime", version.ref = "startup" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
 
