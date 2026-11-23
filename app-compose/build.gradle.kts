@@ -37,5 +37,8 @@ dependencies {
     // Krok 01: window size classes + NavigationSuiteScaffold
     implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.androidx.compose.material3.navigation.suite)
+    // Krok 02: canonical layout list-detail
+    implementation(libs.androidx.compose.material3.adaptive.layout)
+    implementation(libs.androidx.compose.material3.adaptive.navigation)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

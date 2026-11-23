@@ -1,6 +1,5 @@
 package cz.workshop.adaptive.compose.ui
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
@@ -23,7 +22,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.window.core.layout.WindowSizeClass
 import cz.workshop.adaptive.compose.R
-import cz.workshop.adaptive.compose.data.PlaceRepository
 
 enum class Destination(val label: Int, val icon: ImageVector) {
     PLACES(R.string.tab_places, Icons.Filled.Place),
@@ -71,18 +69,5 @@ fun PlacesApp() {
                 else -> Placeholder(stringResource(R.string.placeholder, stringResource(current.label)))
             }
         }
-    }
-}
-
-@Composable
-fun PlacesScreen() {
-    var selectedId by rememberSaveable { mutableStateOf<Int?>(null) }
-    val selected = selectedId?.let(PlaceRepository::byId)
-
-    if (selected == null) {
-        PlaceList(PlaceRepository.places, onPlaceClick = { selectedId = it.id })
-    } else {
-        BackHandler { selectedId = null }
-        PlaceDetail(selected)
     }
 }
