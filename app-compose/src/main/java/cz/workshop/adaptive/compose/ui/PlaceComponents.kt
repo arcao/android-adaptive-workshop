@@ -1,12 +1,15 @@
 package cz.workshop.adaptive.compose.ui
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,7 +21,9 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,12 +83,28 @@ fun PlaceText(place: Place, modifier: Modifier = Modifier) {
     }
 }
 
-/** Detail místa: nahoře barevný "obrázek", pod ním text. */
+/**
+ * Detail místa: nahoře barevný "obrázek", pod ním text.
+ *
+ * Krok 03: v postuře tabletop (foldable napůl složený, pant vodorovně) dáme obrázek
+ * do horní poloviny a text do spodní, aby nic neleželo přes pant.
+ * Android (na rozdíl od iOS) žádnou systémovou animaci přechodu nemá, takže změnu
+ * animujeme sami: animateFloatAsState na podíl výšky obrázku.
+ */
 @Composable
 fun PlaceDetail(place: Place, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        PlaceHero(place, Modifier.fillMaxWidth().height(240.dp))
-        PlaceText(place)
+    val tabletop = currentWindowAdaptiveInfoV2().windowPosture.isTabletop
+    // Na všech současných zařízeních je pant v tabletop režimu uprostřed okna, proto 0.5.
+    // Přesná poloha pantu: windowPosture.hingeList[n].bounds (v souřadnicích okna).
+    val heroFraction by animateFloatAsState(
+        targetValue = if (tabletop) 0.5f else 0.35f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow),
+        label = "heroFraction",
+    )
+
+    Column(modifier.fillMaxSize()) {
+        PlaceHero(place, Modifier.fillMaxWidth().fillMaxHeight(heroFraction))
+        PlaceText(place, Modifier.weight(1f).verticalScroll(rememberScrollState()))
     }
 }
 

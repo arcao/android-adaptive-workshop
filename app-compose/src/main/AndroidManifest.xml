@@ -8,8 +8,15 @@
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
+        <!--
+            Krok 03: configChanges = Activity se při otočení / rozložení / změně velikosti okna
+            NErecreatuje. Compose jen překreslí UI, stav zůstane v paměti a změnu layoutu
+            můžeme animovat. Bez toho systém Activity zničí a vytvoří znovu = žádná animace,
+            jen "skok" (+ obnova stavu přes rememberSaveable).
+        -->
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
