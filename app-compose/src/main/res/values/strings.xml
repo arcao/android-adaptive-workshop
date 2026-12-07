@@ -6,4 +6,7 @@
     <string name="placeholder">Obsah záložky „%1$s“</string>
     <string name="select_place">Vyberte místo ze seznamu</string>
     <string name="back">Zpět</string>
+    <string name="action_navigate">Navigovat</string>
+    <string name="action_photo">Vyfotit</string>
+    <string name="action_dictate">Diktovat</string>
 </resources>

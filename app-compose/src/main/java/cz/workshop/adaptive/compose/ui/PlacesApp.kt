@@ -17,9 +17,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalMediaQueryApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.derivedMediaQuery
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 import cz.workshop.adaptive.compose.R
 
@@ -36,15 +39,24 @@ enum class Destination(val label: Int, val icon: ImageVector) {
  * - `currentWindowAdaptiveInfoV2()` vrací WindowSizeClass + postury (fold) aktuálního okna,
  *   ne celého displeje. Nikdy nerozhodujte podle typu zařízení ("isTablet")!
  * - stav je v `rememberSaveable`, takže přežije otočení i rozložení foldable.
+ *
+ * Krok 11: vlastní breakpoint přes `derivedMediaQuery`. Šířka okna se při resize mění
+ * každý frame, derivedMediaQuery (= derivedStateOf) ale rekomponuje jen při změně
+ * výsledku podmínky. Breakpointy bereme dál z WindowSizeClass, mediaQuery je jen
+ * "jak se zeptat", ne "kde jsou hranice".
  */
+@OptIn(ExperimentalMediaQueryApi::class)
 @Composable
 fun PlacesApp() {
     var current by rememberSaveable { mutableStateOf(Destination.PLACES) }
 
     val adaptiveInfo = currentWindowAdaptiveInfoV2()
+    val expandedWidth by derivedMediaQuery {
+        windowWidth >= WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND.dp
+    }
     // Výchozí chování: compact -> bar, jinak rail. Ukázka, jak si výběr přizpůsobit:
     // na expanded šířce (>= 840dp) nechceme drawer, ale pořád rail.
-    val layoutType = if (adaptiveInfo.windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)) {
+    val layoutType = if (expandedWidth) {
         NavigationSuiteType.NavigationRail
     } else {
         NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo)
