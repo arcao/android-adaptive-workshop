@@ -1,5 +1,0 @@
-<resources>
-    <!-- Krok 04: větší okraje a obrázek na medium šířce -->
-    <dimen name="hero_height">320dp</dimen>
-    <dimen name="content_padding">32dp</dimen>
-</resources>

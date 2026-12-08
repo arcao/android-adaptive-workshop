@@ -20,5 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "android-adaptive-workshop"
-include(":app-compose")
-include(":app-views")
+include(":app")

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ukázka 7: navigační graf pravého panelu (detail). -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/detail_graph"
+    app:startDestination="@id/selectPlace">
+
+    <fragment
+        android:id="@+id/selectPlace"
+        android:name="cz.workshop.adaptive.views.listdetail.SelectPlaceFragment" />
+
+    <fragment
+        android:id="@+id/placeDetail"
+        android:name="cz.workshop.adaptive.views.listdetail.PlaceDetailFragment">
+        <argument android:name="placeId" app:argType="integer" />
+    </fragment>
+</navigation>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    layout_width = šířka list panelu v SlidingPaneLayout.
+    Panely jsou vedle sebe, pokud se list (280dp) + detail (sliding_pane_detail_pane_width,
+    výchozí 300dp) vejdou do šířky. Jinak se detail "přesune" přes list (jeden panel).
+-->
+<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/list"
+    android:layout_width="280dp"
+    android:layout_height="match_parent"
+    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />

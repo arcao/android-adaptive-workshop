@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">Adaptivní ukázky</string>
+
+    <!-- Rozcestník -->
+    <string name="launcher_title">Jedna aplikace pro všechny obrazovky</string>
+    <string name="launcher_compose">Compose</string>
+    <string name="launcher_views">Views</string>
+
+    <string name="demo_navigation_suite">NavigationSuiteScaffold</string>
+    <string name="demo_navigation_suite_desc">Bar / rail podle window size class, vlastní výběr typu, rememberSaveable</string>
+    <string name="demo_list_detail">ListDetailPaneScaffold</string>
+    <string name="demo_list_detail_desc">List-detail, dva panely už na medium šířce</string>
+    <string name="demo_supporting_pane">SupportingPaneScaffold</string>
+    <string name="demo_supporting_pane_desc">Hlavní obsah + doplňkový panel</string>
+    <string name="demo_posture">Postura přes currentWindowAdaptiveInfoV2()</string>
+    <string name="demo_posture_desc">Tabletop, vlastní animace přechodu, configChanges</string>
+    <string name="demo_media_query">mediaQuery</string>
+    <string name="demo_media_query_desc">Vlastní layout bez scaffoldů: postura, šířka, ukazatel, kamera, mikrofon</string>
+    <string name="demo_resource_qualifiers">Resource qualifiers</string>
+    <string name="demo_resource_qualifiers_desc">layout-w600dp s NavigationRailView, values-w600dp / w840dp, WindowSizeClass</string>
+    <string name="demo_sliding_pane">AbstractListDetailFragment</string>
+    <string name="demo_sliding_pane_desc">List-detail pro Navigation 2 s fragmenty (SlidingPaneLayout)</string>
+    <string name="demo_folding_feature">FoldingFeature</string>
+    <string name="demo_folding_feature_desc">WindowInfoTracker, tabletop s rozhraním přesně na pantu</string>
+    <string name="demo_activity_embedding">Activity Embedding</string>
+    <string name="demo_activity_embedding_desc">Dvě Activity vedle sebe jen pomocí pravidel v XML</string>
+    <string name="demo_hybrid">Compose ve fragmentu</string>
+    <string name="demo_hybrid_desc">Navigation 2 s fragmenty, ListDetailPaneScaffold jako jedna destinace</string>
+
+    <!-- Společné -->
+    <string name="tab_places">Místa</string>
+    <string name="tab_favorites">Oblíbené</string>
+    <string name="tab_profile">Profil</string>
+    <string name="placeholder">Obsah záložky</string>
+    <string name="placeholder_tab">Obsah záložky „%1$s“</string>
+    <string name="select_place">Vyberte místo ze seznamu</string>
+    <string name="back">Zpět</string>
+    <string name="nearby">V okolí</string>
+    <string name="show_nearby">Zobrazit místa v okolí</string>
+    <string name="action_navigate">Navigovat</string>
+    <string name="action_photo">Vyfotit</string>
+    <string name="action_dictate">Diktovat</string>
+
+    <!-- Ukázka 9 -->
+    <string name="settings">Nastavení</string>
+    <string name="settings_detail">Detail nastavení: %1$s</string>
+    <string name="settings_select">Vyberte položku nastavení</string>
+    <string-array name="settings_items">
+        <item>Účet</item>
+        <item>Notifikace</item>
+        <item>Soukromí</item>
+        <item>O aplikaci</item>
+    </string-array>
+</resources>

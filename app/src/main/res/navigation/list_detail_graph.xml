@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ukázka 7: list i detail jsou v jedné destinaci, detail má vlastní NavHost (detail_graph). -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/list_detail_graph"
+    app:startDestination="@id/places">
+
+    <fragment
+        android:id="@+id/places"
+        android:name="cz.workshop.adaptive.views.listdetail.PlacesListDetailFragment"
+        android:label="@string/demo_sliding_pane" />
+</navigation>
