@@ -111,15 +111,15 @@ fun Context.openPlaceInNewWindow(placeId: Int) {
  *
  * computeMaximumWindowMetrics = největší okno, jaké může aplikace na tomto displeji dostat
  * (zhruba celý displej). Aktuální okno nestačí: když už jsme ve split screen, je úzké,
- * a přesto má smysl otevírat vedle. Hranice 840dp = expanded šířka, po rozdělení má každá
- * polovina pořád kolem 420dp, tedy použitelnou "telefonní" šířku.
- * Rozložený foldable na výšku (cca 670–700dp) tedy otevře normálně, tablet na šířku vedle.
+ * a přesto má smysl otevírat vedle. Hranice 600dp = medium šířka, tedy i rozložený foldable
+ * (cca 670–700dp) otevře vedle, každá polovina má pak kolem 340dp. Telefon otevře normálně.
+ * Pokud chcete split jen na tabletu, použijte WIDTH_DP_EXPANDED_LOWER_BOUND (840dp).
  */
 fun Activity.openPlaceAdaptive(placeId: Int) {
     val maxBounds = WindowMetricsCalculator.getOrCreate().computeMaximumWindowMetrics(this).bounds
     val maxWidthDp = maxBounds.width() / resources.displayMetrics.density
     val intent = Intent(this, PlaceWindowActivity::class.java).putExtra(PlaceWindowActivity.EXTRA_PLACE_ID, placeId)
-    if (maxWidthDp >= WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) {
+    if (maxWidthDp >= WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) {
         intent.addFlags(
             Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or
                 Intent.FLAG_ACTIVITY_NEW_TASK or

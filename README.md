@@ -21,7 +21,7 @@ Activity v **koncovém stavu** implementace. Pořadí odpovídá slidům.
 | 9 | Activity Embedding | `views/embedding/`, `xml/split_config.xml` | `SettingsActivity` a `SettingsDetailActivity` vedle sebe jen pomocí pravidel (+ placeholder). Pro aplikace „Activity per screen“. |
 | 10 | Compose ve fragmentu | `views/hybrid/`, `navigation/hybrid_graph.xml` | Navigation 2 s fragmenty, destinace má obsah v Compose s `ListDetailPaneScaffold`. |
 | | **Multi-window** | | |
-| 11 | Otevřít do okna vedle | `multiwindow/MultiWindowActivity.kt`, `PlaceWindowActivity.kt` | Web v prohlížeči vedle (`ACTION_VIEW` + `FLAG_ACTIVITY_LAUNCH_ADJACENT`, na 12L+ přepne do split screen), Partial Custom Tab jako side sheet (`setInitialActivityWidthPx`, `setActivitySideSheetBreakpointDp`, Chrome 120+), vlastní Activity jako nové okno (`NEW_TASK` + `MULTIPLE_TASK` + `LAUNCH_ADJACENT`) a varianta podle velikosti displeje (`computeMaximumWindowMetrics` ≥ 840dp → nové okno vedle, jinak normálně v tasku). |
+| 11 | Otevřít do okna vedle | `multiwindow/MultiWindowActivity.kt`, `PlaceWindowActivity.kt` | Web v prohlížeči vedle (`ACTION_VIEW` + `FLAG_ACTIVITY_LAUNCH_ADJACENT`, na 12L+ přepne do split screen), Partial Custom Tab jako side sheet (`setInitialActivityWidthPx`, `setActivitySideSheetBreakpointDp`, Chrome 120+), vlastní Activity jako nové okno (`NEW_TASK` + `MULTIPLE_TASK` + `LAUNCH_ADJACENT`) a varianta podle velikosti displeje (`computeMaximumWindowMetrics` ≥ 600dp, tedy i rozložený foldable → nové okno vedle, jinak normálně v tasku). |
 
 Sdílené věci bez adaptivní logiky: `data/Place.kt`, `compose/PlaceComponents.kt`, `views/PlaceAdapter.kt`.
 Žádná Activity nezamyká orientaci ani `resizeableActivity` (od Androidu 16 / 17 se to na sw ≥ 600dp stejně ignoruje).

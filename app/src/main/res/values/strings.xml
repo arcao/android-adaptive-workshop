@@ -39,7 +39,7 @@
     <string name="mw_place_window">Detail místa v novém okně</string>
     <string name="mw_place_window_desc">Vlastní Activity v novém tasku (NEW_TASK + MULTIPLE_TASK + LAUNCH_ADJACENT), jako „Otevřít v novém okně“.</string>
     <string name="mw_place_adaptive">Detail místa podle velikosti displeje</string>
-    <string name="mw_place_adaptive_desc">Displej aspoň 840dp široký (tablet, desktop): nové okno vedle. Menší (telefon, foldable na výšku): normálně, zpět vrací sem.</string>
+    <string name="mw_place_adaptive_desc">Displej aspoň 600dp široký (rozložený foldable, tablet, desktop): nové okno vedle. Telefon: normálně, zpět vrací sem.</string>
     <string name="mw_in_multiwindow">Aplikace je teď v multi-window režimu: %1$s</string>
     <string name="yes">ano</string>
     <string name="no">ne</string>
