@@ -30,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.window.core.layout.WindowSizeClass
 import androidx.window.layout.WindowMetricsCalculator
 import cz.workshop.adaptive.R
 import cz.workshop.adaptive.compose.WorkshopTheme
@@ -40,13 +41,16 @@ private const val URL = "https://developer.android.com/develop/ui/views/layout/s
 /**
  * Ukázka 11: otevření obsahu do dalšího okna.
  *
- * Tři varianty od "nejvíc systémové" po "nejvíc naše":
+ * Čtyři varianty od "nejvíc systémové" po "nejvíc naše":
  * 1. Prohlížeč vedle: běžný ACTION_VIEW + FLAG_ACTIVITY_LAUNCH_ADJACENT. Prohlížeč běží ve vlastním
  *    tasku, takže ho systém může dát do druhé poloviny split screen.
  * 2. Partial Custom Tab: zůstává v NAŠEM tasku (nejde dát "vedle" jako samostatné okno), ale na
  *    široké obrazovce se zobrazí jako side sheet vedle našeho obsahu, na úzké jako bottom sheet.
  * 3. Vlastní Activity v novém okně: NEW_TASK + MULTIPLE_TASK = nová instance v novém tasku,
  *    LAUNCH_ADJACENT = pokud to jde, vedle. Jako "Otevřít v novém okně" v Chrome nebo Gmailu.
+ *
+ * 4. Podle velikosti: na velké obrazovce vedle (jako 3), na telefonu normálně v našem tasku
+ *    (běžná navigace se zpět). Rozhodujeme podle maximální možné velikosti okna, ne aktuální.
  *
  * LAUNCH_ADJACENT je jen přání: systém ho splní "best effort". Na Androidu 12L+ přepne aplikaci
  * na celé obrazovce do split screen, na telefonu nebo bez podpory se aktivita otevře normálně.
@@ -102,6 +106,29 @@ fun Context.openPlaceInNewWindow(placeId: Int) {
     )
 }
 
+/**
+ * Varianta 4: nové okno jen tam, kde dává smysl.
+ *
+ * computeMaximumWindowMetrics = největší okno, jaké může aplikace na tomto displeji dostat
+ * (zhruba celý displej). Aktuální okno nestačí: když už jsme ve split screen, je úzké,
+ * a přesto má smysl otevírat vedle. Hranice 840dp = expanded šířka, po rozdělení má každá
+ * polovina pořád kolem 420dp, tedy použitelnou "telefonní" šířku.
+ * Rozložený foldable na výšku (cca 670–700dp) tedy otevře normálně, tablet na šířku vedle.
+ */
+fun Activity.openPlaceAdaptive(placeId: Int) {
+    val maxBounds = WindowMetricsCalculator.getOrCreate().computeMaximumWindowMetrics(this).bounds
+    val maxWidthDp = maxBounds.width() / resources.displayMetrics.density
+    val intent = Intent(this, PlaceWindowActivity::class.java).putExtra(PlaceWindowActivity.EXTRA_PLACE_ID, placeId)
+    if (maxWidthDp >= WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) {
+        intent.addFlags(
+            Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or
+                Intent.FLAG_ACTIVITY_NEW_TASK or
+                Intent.FLAG_ACTIVITY_MULTIPLE_TASK,
+        )
+    }
+    startActivity(intent)
+}
+
 @Composable
 private fun MultiWindowDemo() {
     val activity = LocalActivity.current!!
@@ -122,6 +149,7 @@ private fun MultiWindowDemo() {
         Option(R.string.mw_browser_adjacent, R.string.mw_browser_adjacent_desc) { activity.openUrlInAdjacentWindow(URL) }
         Option(R.string.mw_custom_tab, R.string.mw_custom_tab_desc) { customTab.launch(activity.partialCustomTabIntent(URL)) }
         Option(R.string.mw_place_window, R.string.mw_place_window_desc) { activity.openPlaceInNewWindow(PlaceRepository.places.first().id) }
+        Option(R.string.mw_place_adaptive, R.string.mw_place_adaptive_desc) { activity.openPlaceAdaptive(PlaceRepository.places.first().id) }
     }
 }
 

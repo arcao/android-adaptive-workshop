@@ -28,7 +28,7 @@
     <string name="demo_hybrid_desc">Navigation 2 s fragmenty, ListDetailPaneScaffold jako jedna destinace</string>
     <string name="launcher_multiwindow">Multi-window</string>
     <string name="demo_multi_window">Otevřít do okna vedle</string>
-    <string name="demo_multi_window_desc">FLAG_ACTIVITY_LAUNCH_ADJACENT, Custom Tab jako side sheet, vlastní Activity v novém okně</string>
+    <string name="demo_multi_window_desc">FLAG_ACTIVITY_LAUNCH_ADJACENT, Custom Tab jako side sheet, vlastní Activity v novém okně, podle velikosti displeje</string>
 
     <!-- Ukázka 11 -->
     <string name="mw_title">Otevřít do okna vedle</string>
@@ -38,6 +38,8 @@
     <string name="mw_custom_tab_desc">Partial Custom Tab: na široké obrazovce panel vedle obsahu, na úzké bottom sheet. Zůstává v našem tasku.</string>
     <string name="mw_place_window">Detail místa v novém okně</string>
     <string name="mw_place_window_desc">Vlastní Activity v novém tasku (NEW_TASK + MULTIPLE_TASK + LAUNCH_ADJACENT), jako „Otevřít v novém okně“.</string>
+    <string name="mw_place_adaptive">Detail místa podle velikosti displeje</string>
+    <string name="mw_place_adaptive_desc">Displej aspoň 840dp široký (tablet, desktop): nové okno vedle. Menší (telefon, foldable na výšku): normálně, zpět vrací sem.</string>
     <string name="mw_in_multiwindow">Aplikace je teď v multi-window režimu: %1$s</string>
     <string name="yes">ano</string>
     <string name="no">ne</string>
