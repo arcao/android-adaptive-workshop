@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.views.folding
 
+import cz.workshop.adaptive.views.showBackArrow
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -35,6 +36,7 @@ class FoldingFeatureActivity : AppCompatActivity() {
 
         val place = PlaceRepository.places.first()
         binding.toolbar.title = place.name
+        showBackArrow(binding.toolbar)
         val detail = binding.detail
         detail.hero.setBackgroundColor(place.color)
         detail.region.text = place.region

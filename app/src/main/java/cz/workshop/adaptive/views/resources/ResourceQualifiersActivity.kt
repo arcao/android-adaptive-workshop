@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.views.resources
 
+import cz.workshop.adaptive.views.showBackArrow
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
@@ -36,7 +37,9 @@ class ResourceQualifiersActivity : AppCompatActivity() {
 
         val navController = (supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment).navController
         val appBarConfiguration = AppBarConfiguration(setOf(R.id.places, R.id.favorites, R.id.profile))
-        findViewById<MaterialToolbar>(R.id.toolbar).setupWithNavController(navController, appBarConfiguration)
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+        toolbar.setupWithNavController(navController, appBarConfiguration)
+        showBackArrow(toolbar, navController)
         // nav_view je BottomNavigationView (layout/) nebo NavigationRailView (layout-w600dp/).
         findViewById<NavigationBarView>(R.id.nav_view).setupWithNavController(navController)
     }

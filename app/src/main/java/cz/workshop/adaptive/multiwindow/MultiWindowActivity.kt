@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.multiwindow
 
+import cz.workshop.adaptive.compose.DemoScaffold
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -15,12 +16,9 @@ import androidx.annotation.StringRes
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -61,7 +59,7 @@ class MultiWindowActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WorkshopTheme {
-                MultiWindowDemo()
+                DemoScaffold(stringResource(R.string.demo_multi_window)) { MultiWindowDemo(it) }
             }
         }
     }
@@ -130,15 +128,14 @@ fun Activity.openPlaceAdaptive(placeId: Int) {
 }
 
 @Composable
-private fun MultiWindowDemo() {
+private fun MultiWindowDemo(modifier: Modifier = Modifier) {
     val activity = LocalActivity.current!!
     val customTab = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
     // Activity se při vstupu do / výstupu z multi-window vytvoří znovu, hodnota je tedy vždy aktuální.
     val inMultiWindow = activity.isInMultiWindowMode
 
     Column(
-        Modifier
-            .windowInsetsPadding(WindowInsets.safeDrawing)
+        modifier
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),

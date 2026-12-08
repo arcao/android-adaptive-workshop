@@ -1,16 +1,14 @@
 package cz.workshop.adaptive.compose.supportingpane
 
+import cz.workshop.adaptive.compose.DemoScaffold
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -42,7 +40,7 @@ class SupportingPaneActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WorkshopTheme {
-                SupportingPaneDemo(Modifier.windowInsetsPadding(WindowInsets.safeDrawing))
+                DemoScaffold(stringResource(R.string.demo_supporting_pane)) { SupportingPaneDemo(it) }
             }
         }
     }

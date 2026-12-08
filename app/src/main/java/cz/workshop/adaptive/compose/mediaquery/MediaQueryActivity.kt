@@ -1,5 +1,7 @@
 package cz.workshop.adaptive.compose.mediaquery
 
+import cz.workshop.adaptive.compose.DemoTopBar
+import cz.workshop.adaptive.compose.DemoBackButton
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -20,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -99,7 +100,7 @@ private fun MediaQueryDemo() {
     if (medium) {
         // medium a širší: rail vlevo
         Row(Modifier.fillMaxSize()) {
-            NavigationRail(Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
+            NavigationRail(Modifier.windowInsetsPadding(WindowInsets.safeDrawing), header = { DemoBackButton() }) {
                 Tab.entries.forEach { item ->
                     NavigationRailItem(
                         selected = item == tab,
@@ -114,7 +115,8 @@ private fun MediaQueryDemo() {
     } else {
         // compact: bar dole
         Column(Modifier.fillMaxSize()) {
-            TabContent(tab, Modifier.weight(1f).statusBarsPadding())
+            DemoTopBar(stringResource(R.string.demo_media_query))
+            TabContent(tab, Modifier.weight(1f))
             NavigationBar {
                 Tab.entries.forEach { item ->
                     NavigationBarItem(

@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.views.listdetail
 
+import cz.workshop.adaptive.views.showBackArrow
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
@@ -20,6 +21,7 @@ class ListDetailFragmentActivity : AppCompatActivity() {
         val binding = ActivityFragmentHostBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.toolbar.setTitle(R.string.demo_sliding_pane)
+        showBackArrow(binding.toolbar)
 
         if (savedInstanceState == null) {
             val host = NavHostFragment.create(R.navigation.list_detail_graph)

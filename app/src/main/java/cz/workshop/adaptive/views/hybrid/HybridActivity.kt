@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.views.hybrid
 
+import cz.workshop.adaptive.views.showBackArrow
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -19,6 +20,7 @@ class HybridActivity : AppCompatActivity() {
         val binding = ActivityFragmentHostBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.toolbar.setTitle(R.string.demo_hybrid)
+        showBackArrow(binding.toolbar)
 
         if (savedInstanceState == null) {
             val host = NavHostFragment.create(R.navigation.hybrid_graph)

@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.multiwindow
 
+import cz.workshop.adaptive.compose.DemoScaffold
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -29,9 +30,11 @@ class PlaceWindowActivity : ComponentActivity() {
         title = place.name
         setContent {
             WorkshopTheme {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
+                DemoScaffold(place.name) { modifier ->
+                Column(modifier.verticalScroll(rememberScrollState())) {
                     PlaceHero(place, Modifier.fillMaxWidth().height(240.dp))
                     PlaceText(place)
+                }
                 }
             }
         }

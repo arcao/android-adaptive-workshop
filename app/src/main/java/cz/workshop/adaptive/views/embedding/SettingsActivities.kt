@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.views.embedding
 
+import cz.workshop.adaptive.views.showBackArrowIfNotEmbedded
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
@@ -48,6 +49,7 @@ class SettingsDetailActivity : AppCompatActivity() {
         setContentView(binding.root)
         val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
         binding.toolbar.title = title
+        showBackArrowIfNotEmbedded(binding.toolbar)
         binding.content.addView(TextView(this).apply { text = getString(R.string.settings_detail, title) })
     }
 

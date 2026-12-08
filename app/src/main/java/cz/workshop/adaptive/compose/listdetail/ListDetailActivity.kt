@@ -1,15 +1,13 @@
 package cz.workshop.adaptive.compose.listdetail
 
+import cz.workshop.adaptive.compose.DemoScaffold
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -44,7 +42,7 @@ class ListDetailActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WorkshopTheme {
-                ListDetailDemo(Modifier.windowInsetsPadding(WindowInsets.safeDrawing))
+                DemoScaffold(stringResource(R.string.demo_list_detail)) { ListDetailDemo(it) }
             }
         }
     }

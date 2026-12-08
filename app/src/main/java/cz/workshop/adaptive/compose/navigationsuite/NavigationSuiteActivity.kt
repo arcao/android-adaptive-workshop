@@ -1,5 +1,6 @@
 package cz.workshop.adaptive.compose.navigationsuite
 
+import cz.workshop.adaptive.compose.DemoScaffold
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -38,7 +39,7 @@ class NavigationSuiteActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WorkshopTheme {
-                NavigationSuiteDemo()
+                DemoScaffold(stringResource(R.string.demo_navigation_suite)) { NavigationSuiteDemo(it) }
             }
         }
     }
@@ -61,7 +62,7 @@ private enum class Destination(val label: Int, val icon: ImageVector) {
  * - stav je v `rememberSaveable`, takže přežije otočení i rozložení foldable.
  */
 @Composable
-private fun NavigationSuiteDemo() {
+private fun NavigationSuiteDemo(modifier: Modifier = Modifier) {
     var current by rememberSaveable { mutableStateOf(Destination.PLACES) }
     var selectedId by rememberSaveable { mutableStateOf<Int?>(null) }
 
@@ -74,6 +75,7 @@ private fun NavigationSuiteDemo() {
     }
 
     NavigationSuiteScaffold(
+        modifier = modifier,
         layoutType = layoutType,
         navigationSuiteItems = {
             Destination.entries.forEach { destination ->

@@ -1,5 +1,10 @@
 package cz.workshop.adaptive.compose.posture
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.Box
+import cz.workshop.adaptive.compose.DemoBackButton
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -34,7 +39,11 @@ class PostureActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WorkshopTheme {
-                PlaceDetail(PlaceRepository.places.first())
+                // Šipka zpět plave nad obrázkem: top bar by posunul layout a hero by v tabletop nesedělo na pant.
+                Box {
+                    PlaceDetail(PlaceRepository.places.first())
+                    DemoBackButton(Modifier.statusBarsPadding().padding(4.dp))
+                }
             }
         }
     }
