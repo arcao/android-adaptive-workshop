@@ -34,6 +34,7 @@ import cz.workshop.adaptive.compose.mediaquery.MediaQueryActivity
 import cz.workshop.adaptive.compose.navigationsuite.NavigationSuiteActivity
 import cz.workshop.adaptive.compose.posture.PostureActivity
 import cz.workshop.adaptive.compose.supportingpane.SupportingPaneActivity
+import cz.workshop.adaptive.multiwindow.MultiWindowActivity
 import cz.workshop.adaptive.views.embedding.SettingsActivity
 import cz.workshop.adaptive.views.folding.FoldingFeatureActivity
 import cz.workshop.adaptive.views.hybrid.HybridActivity
@@ -64,6 +65,10 @@ private val viewsDemos = listOf(
     Demo(10, R.string.demo_hybrid, R.string.demo_hybrid_desc, HybridActivity::class.java),
 )
 
+private val multiWindowDemos = listOf(
+    Demo(11, R.string.demo_multi_window, R.string.demo_multi_window_desc, MultiWindowActivity::class.java),
+)
+
 class LauncherActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -92,6 +97,7 @@ private fun Launcher() {
         ) {
             section(R.string.launcher_compose, composeDemos)
             section(R.string.launcher_views, viewsDemos)
+            section(R.string.launcher_multiwindow, multiWindowDemos)
         }
     }
 }

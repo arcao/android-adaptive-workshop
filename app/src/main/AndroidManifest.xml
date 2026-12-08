@@ -2,6 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Ukázka 11: na Androidu 11+ musí aplikace deklarovat, že hledá prohlížeč s Custom Tabs. -->
+    <queries>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
+
     <!--
         Žádná ukázka nezamyká orientaci (screenOrientation) ani resizeableActivity.
         Od Androidu 16 / 17 se to na displejích se sw >= 600dp stejně ignoruje.
@@ -57,6 +64,10 @@
             android:name=".compose.mediaquery.MediaQueryActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density"
             android:exported="false" />
+
+        <!-- Ukázka 11: multi-window. PlaceWindowActivity se otevírá do nového okna (nový task). -->
+        <activity android:name=".multiwindow.MultiWindowActivity" android:exported="false" />
+        <activity android:name=".multiwindow.PlaceWindowActivity" android:exported="false" />
 
         <!-- Views -->
         <activity android:name=".views.resources.ResourceQualifiersActivity" android:exported="false" />

@@ -20,6 +20,8 @@ Activity v **koncovém stavu** implementace. Pořadí odpovídá slidům.
 | 8 | FoldingFeature | `views/folding/FoldingFeatureActivity.kt`, `layout/place_detail.xml` | `WindowInfoTracker` + `FoldingFeature`: tabletop, guideline přesně na pantu, animace přes `TransitionManager`. |
 | 9 | Activity Embedding | `views/embedding/`, `xml/split_config.xml` | `SettingsActivity` a `SettingsDetailActivity` vedle sebe jen pomocí pravidel (+ placeholder). Pro aplikace „Activity per screen“. |
 | 10 | Compose ve fragmentu | `views/hybrid/`, `navigation/hybrid_graph.xml` | Navigation 2 s fragmenty, destinace má obsah v Compose s `ListDetailPaneScaffold`. |
+| | **Multi-window** | | |
+| 11 | Otevřít do okna vedle | `multiwindow/MultiWindowActivity.kt`, `PlaceWindowActivity.kt` | Web v prohlížeči vedle (`ACTION_VIEW` + `FLAG_ACTIVITY_LAUNCH_ADJACENT`, na 12L+ přepne do split screen), Partial Custom Tab jako side sheet (`setInitialActivityWidthPx`, `setActivitySideSheetBreakpointDp`, Chrome 120+), vlastní Activity jako nové okno (`NEW_TASK` + `MULTIPLE_TASK` + `LAUNCH_ADJACENT`). |
 
 Sdílené věci bez adaptivní logiky: `data/Place.kt`, `compose/PlaceComponents.kt`, `views/PlaceAdapter.kt`.
 Žádná Activity nezamyká orientaci ani `resizeableActivity` (od Androidu 16 / 17 se to na sw ≥ 600dp stejně ignoruje).
@@ -53,6 +55,6 @@ Odkazy: [Adaptive app quality guidelines](https://developer.android.com/docs/qua
 ## Verze
 
 AGP 9.5.2 (vestavěná podpora Kotlinu, bez pluginu `kotlin-android`), Gradle 9.9.2, Kotlin 2.4.21,
-Compose BOM 2026.11.01 (Compose UI 1.13.0), `material3-adaptive` 1.3.0, `androidx.window` 1.5.1, Navigation 2.10.2. `compileSdk` 37.2, `targetSdk` 37.
+Compose BOM 2026.11.01 (Compose UI 1.13.0), `material3-adaptive` 1.3.0, `androidx.window` 1.5.1, Navigation 2.10.2, `androidx.browser` 1.10.0. `compileSdk` 37.2, `targetSdk` 37.
 
 Projekt se překládá (`./gradlew assembleDebug`, ověřeno 8. 12. 2026). Chování na zařízení / emulátoru je potřeba projít ručně.

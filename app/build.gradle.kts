@@ -65,4 +65,7 @@ dependencies {
     implementation(libs.androidx.startup)
     // Compose obsah ve fragmentu
     implementation(libs.androidx.fragment.compose)
+
+    // Custom Tabs (ukázka 11)
+    implementation(libs.androidx.browser)
 }

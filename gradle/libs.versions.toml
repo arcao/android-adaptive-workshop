@@ -16,6 +16,7 @@ recyclerview = "1.4.0"
 slidingpanelayout = "1.2.0"
 startup = "1.2.0"
 transition = "1.7.2"
+browser = "1.10.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -47,6 +48,7 @@ androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version
 androidx-slidingpanelayout = { module = "androidx.slidingpanelayout:slidingpanelayout", version.ref = "slidingpanelayout" }
 androidx-transition = { module = "androidx.transition:transition-ktx", version.ref = "transition" }
 androidx-startup = { module = "androidx.startup:startup-runtime", version.ref = "startup" }
+androidx-browser = { module = "androidx.browser:browser", version.ref = "browser" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
 
 [plugins]

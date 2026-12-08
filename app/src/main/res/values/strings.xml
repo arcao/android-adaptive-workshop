@@ -26,6 +26,21 @@
     <string name="demo_activity_embedding_desc">Dvě Activity vedle sebe jen pomocí pravidel v XML</string>
     <string name="demo_hybrid">Compose ve fragmentu</string>
     <string name="demo_hybrid_desc">Navigation 2 s fragmenty, ListDetailPaneScaffold jako jedna destinace</string>
+    <string name="launcher_multiwindow">Multi-window</string>
+    <string name="demo_multi_window">Otevřít do okna vedle</string>
+    <string name="demo_multi_window_desc">FLAG_ACTIVITY_LAUNCH_ADJACENT, Custom Tab jako side sheet, vlastní Activity v novém okně</string>
+
+    <!-- Ukázka 11 -->
+    <string name="mw_title">Otevřít do okna vedle</string>
+    <string name="mw_browser_adjacent">Web v prohlížeči vedle (split screen)</string>
+    <string name="mw_browser_adjacent_desc">ACTION_VIEW + FLAG_ACTIVITY_LAUNCH_ADJACENT. Na Androidu 12L+ přepne celoobrazovkovou aplikaci do split screen.</string>
+    <string name="mw_custom_tab">Web v Custom Tab (side sheet)</string>
+    <string name="mw_custom_tab_desc">Partial Custom Tab: na široké obrazovce panel vedle obsahu, na úzké bottom sheet. Zůstává v našem tasku.</string>
+    <string name="mw_place_window">Detail místa v novém okně</string>
+    <string name="mw_place_window_desc">Vlastní Activity v novém tasku (NEW_TASK + MULTIPLE_TASK + LAUNCH_ADJACENT), jako „Otevřít v novém okně“.</string>
+    <string name="mw_in_multiwindow">Aplikace je teď v multi-window režimu: %1$s</string>
+    <string name="yes">ano</string>
+    <string name="no">ne</string>
 
     <!-- Společné -->
     <string name="tab_places">Místa</string>
